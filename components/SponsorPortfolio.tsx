@@ -8,6 +8,7 @@ import { useTokenMetadataMap } from "./useTokenMetadata";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { grantMatches } from "@/lib/search";
 import { formatTokenTotals } from "@/lib/token";
+import Link from "next/link";
 
 export function SponsorPortfolio() {
   const { address, connect, connecting } = useWallet();
@@ -72,17 +73,27 @@ export function SponsorPortfolio() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Grants" value={String(rows.length)} />
-        <Stat
-          label="Total committed"
-          value={formatTokenTotals(committedItems, metadataByToken)}
-        />
-        <Stat
-          label="Still in escrow"
-          value={formatTokenTotals(escrowedItems, metadataByToken)}
-        />
-        <Stat label="Open claims" value={String(openClaims)} />
+      <div className="flex justify-between items-center">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="Grants" value={String(rows.length)} />
+          <Stat
+            label="Total committed"
+            value={formatTokenTotals(committedItems, metadataByToken)}
+          />
+          <Stat
+            label="Still in escrow"
+            value={formatTokenTotals(escrowedItems, metadataByToken)}
+          />
+          <Stat label="Open claims" value={String(openClaims)} />
+        </div>
+        <div>
+          <Link
+            href="/sponsor/calculator"
+            className="rounded-md border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-medium text-neutral-200 hover:bg-neutral-700 transition"
+          >
+            Escrow Calculator
+          </Link>
+        </div>
       </div>
 
       <SearchInput
