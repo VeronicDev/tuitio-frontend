@@ -23,9 +23,12 @@ export function EscrowCalculator() {
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-xs font-medium text-neutral-300">Tuition amount per term</label>
+        <label htmlFor="calc-tuition" className="block text-xs font-medium text-neutral-300">
+          Tuition amount per term
+        </label>
         <div className="mt-1 flex">
           <input
+            id="calc-tuition"
             type="number"
             min="0"
             step="any"
@@ -34,6 +37,7 @@ export function EscrowCalculator() {
             className="w-full rounded-l-md border border-neutral-700 bg-neutral-800 px-3 py-2 text-sm text-white focus:border-neutral-500 focus:outline-none"
           />
           <select
+            aria-label="Token"
             value={tokenSymbol}
             onChange={(e) => setTokenSymbol(e.target.value)}
             className="rounded-r-md border border-l-0 border-neutral-700 bg-neutral-800 px-3 py-2 text-sm text-neutral-300 focus:outline-none"
@@ -46,8 +50,11 @@ export function EscrowCalculator() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-neutral-300">Number of terms</label>
+        <label htmlFor="calc-terms" className="block text-xs font-medium text-neutral-300">
+          Number of terms
+        </label>
         <input
+          id="calc-terms"
           type="number"
           min="1"
           max="24"
@@ -58,8 +65,11 @@ export function EscrowCalculator() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-neutral-300">Term duration (days)</label>
+        <label htmlFor="calc-term-days" className="block text-xs font-medium text-neutral-300">
+          Term duration (days)
+        </label>
         <input
+          id="calc-term-days"
           type="number"
           min="1"
           value={termDurationDays}
@@ -69,8 +79,11 @@ export function EscrowCalculator() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-neutral-300">Dispute window per term (days)</label>
+        <label htmlFor="calc-dispute-days" className="block text-xs font-medium text-neutral-300">
+          Dispute window per term (days)
+        </label>
         <input
+          id="calc-dispute-days"
           type="number"
           min="1"
           value={disputeDaysPerTerm}

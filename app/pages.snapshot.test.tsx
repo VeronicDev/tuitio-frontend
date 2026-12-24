@@ -81,13 +81,14 @@ vi.mock("@/lib/contracts", () => contractMocks);
 
 vi.mock("@/components/WalletProvider", () => ({
   useWallet: () => wallet,
+  walletSigner: vi.fn(() => vi.fn()),
   freighterSigner: vi.fn(() => vi.fn()),
 }));
 
 // Stateful client components import WalletProvider via a relative path; the
 // alias resolves to the same module id above.
 
-import Dashboard from "./page";
+import Dashboard from "./(dashboard)/page";
 import GrantDetail from "./grants/[id]/page";
 import AdminPage from "./admin/page";
 import InstitutionPage from "./institution/page";
@@ -104,12 +105,12 @@ const grant = {
   beneficiary: STUDENT,
   institution: SCHOOL,
   token: "CTOKEN",
-  term_amount: 10_000_000,
+  term_amount: "10000000",
   terms_total: 4,
   next_term: 1,
   status: "active",
   created_at: NOW - 86_400 * 10,
-  locked_amount: 30_000_000,
+  locked_amount: "30000000",
 };
 
 const terms = [
@@ -170,7 +171,7 @@ const dueTerm = {
   term_index: 1,
   release_after: NOW - 3_600,
   institution: SCHOOL,
-  term_amount: 10_000_000,
+  term_amount: "10000000",
   token: "CTOKEN",
 };
 
@@ -237,6 +238,13 @@ async function renderClient(
 }
 
 beforeEach(() => {
+  // Freeze the clock (Date only, so waitFor's real setTimeout still polls) at a
+  // fixed instant. Some stats — e.g. "Avg. grant duration ... or to today" —
+  // measure against the current time, so without this the snapshot drifts by
+  // the hour against wall-clock and can never match on CI.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-24T00:00:00Z"));
+
   // The offline cache persists role grants in localStorage; clear it between
   // tests so a cached result from one case cannot leak into the next and mask
   // the error/empty states the following test is asserting on.
@@ -263,6 +271,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.useRealTimers();
 });
 
 describe("all page markup snapshots", () => {
@@ -456,7 +465,7 @@ describe("all page markup snapshots", () => {
       { ...institution, status: "pending" },
     ]);
     expect(
-      await renderClient(<SponsorPage />, "No verified institutions"),
+      await renderClient(<SponsorPage />, "There are no verified institutions yet"),
     ).toMatchSnapshot();
   });
 
