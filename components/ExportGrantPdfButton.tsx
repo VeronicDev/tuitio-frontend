@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { GrantRow } from "./RoleGrants";
+import { GrantWithTerms } from "./RoleGrants";
 
-export function ExportGrantPdfButton({ row }: { row: GrantRow }) {
+export function ExportGrantPdfButton({ row }: { row: GrantWithTerms }) {
   const [exporting, setExporting] = useState(false);
 
   const handleExport = async () => {
@@ -47,14 +47,14 @@ export function ExportGrantPdfButton({ row }: { row: GrantRow }) {
         }
         doc.setFontSize(10);
         doc.text(
-          `Term #${index + 1}: Status: ${term.status} | Amount: ${term.amount} | Due: ${new Date(term.due_timestamp * 1000).toLocaleDateString()}`,
+          `Term #${index + 1}: Status: ${term.status} | Amount: ${g.term_amount} | Release after: ${new Date(term.release_after * 1000).toLocaleDateString()}`,
           14,
           y
         );
         y += 8;
       });
 
-      doc.save(`tuitio-grant-${g.grant_id.slice(0, 8)}.pdf`);
+      doc.save(`tuitio-grant-${g.grant_id}.pdf`);
     } catch (err) {
       console.error("Failed to generate PDF", err);
       alert("Failed to generate PDF export.");
